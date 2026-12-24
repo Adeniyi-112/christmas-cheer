@@ -1,0 +1,19 @@
+{
+  "name": "Christmas Cheer",
+  "short_name": "Christmas",
+  "description": "A festive place for Christmas wishes, gifts, games and joyful moments.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#123b2c",
+  "theme_color": "#123b2c",
+  "icons": [
+    {
+      "src": "/icons/christmas-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
