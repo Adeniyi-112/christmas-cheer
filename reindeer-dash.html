@@ -1,1 +1,56 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reindeer Dash | Christmas Cheer</title><link rel="stylesheet" href="css/style.css?v=arcade2"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#123b2c"></head><body class="single-game-page" data-game="dash"><div class="snow"></div><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✦</span> Christmas Cheer</a><button class="menu-toggle" aria-label="Toggle navigation">☰</button><nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="wishes.html">Wishes</a><a href="gifts.html">Gift Gallery</a><a href="santa.html">Santa</a><a class="active" href="games.html">Games</a><a href="contact.html">Contact</a></nav></header><main><section class="game-room-hero"><a href="games.html" class="back-games">← ALL GAMES</a><p class="eyebrow">CHRISTMAS ARCADE · GAME ROOM</p><div class="game-room-title"><span>🦌</span><div><small>YOUR NEXT ADVENTURE</small><h1>Reindeer Dash</h1></div></div><p>Tap as fast as you can to help the reindeer race to the finish.</p></section><section class="game-room-wrap"><div class="game-room-card"><div class="game-room-card-head"><div><p class="eyebrow">HOW TO PLAY</p><h2>Reindeer Dash</h2></div><span class="game-room-tag">10 seconds · Speed</span></div><p class="game-instruction">Tap as fast as you can to help the reindeer race to the finish.</p><div class="play-stats"><div><small>TIME LEFT</small><strong id="time">10</strong></div><div><small>YOUR TAPS</small><strong id="score">0</strong></div><div><small>PERSONAL BEST</small><strong id="best">0</strong></div></div><div class="dash-playfield"><div class="dash-lane"><span>START</span><div id="runner">🦌</div><span>FINISH</span></div><p id="feedback" class="game-feedback">Ready to race?</p><button class="btn btn-gold dash-big" id="start">START RACE</button></div></div><div class="game-room-bottom"><span>✦ CHRISTMAS CHEER ARCADE</span><a href="games.html">Choose another game →</a></div></section></main><footer class="footer"><a class="brand" href="index.html">✦ Christmas Cheer</a><p>Made for the joy of the season. <span>© <span class="year"></span></span></p></footer><script src="js/script.js?v=4"></script><script src="js/game-pages.js?v=1"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reindeer Dash | Christmas Cheer</title>
+<link rel="stylesheet" href="css/style.css?v=arcade2">
+<link rel="stylesheet" href="css/reindeer-dash.css?v=2">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#123b2c">
+</head>
+<body class="single-game-page" data-game="dash">
+<div class="snow"></div>
+<header class="site-header">
+<a class="brand" href="index.html"><span class="brand-mark">✦</span> Christmas Cheer</a>
+<button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+<nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="wishes.html">Wishes</a><a href="gifts.html">Gift Gallery</a><a href="santa.html">Santa</a><a class="active" href="games.html">Games</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<section class="game-room-hero dash-hero">
+<a href="games.html" class="back-games">← ALL GAMES</a>
+<p class="eyebrow">CHRISTMAS ARCADE · ENDLESS RUNNER</p>
+<div class="game-room-title"><span>🦌</span><div><small>GAME 04 · SNOWY HIGHWAY</small><h1>Reindeer Dash</h1></div></div>
+<p>Dodge the snowballs, avoid the trees and collect presents. How far can you run?</p>
+</section>
+<section class="game-room-wrap dash-wrap">
+<div class="dash-game-card">
+<div class="dash-topbar">
+<div><span class="dash-label">DISTANCE</span><strong id="distance">0000</strong></div>
+<div><span class="dash-label">PRESENTS</span><strong id="presents">0</strong></div>
+<div><span class="dash-label">BEST RUN</span><strong id="best">0</strong></div>
+<div><span class="dash-label">LIVES</span><strong id="lives">♥ ♥ ♥</strong></div>
+</div>
+<div class="runner-stage" id="runner-stage" aria-label="Reindeer running track">
+<div class="track-sky"><span class="moon">✦</span><span class="mountain mountain-one"></span><span class="mountain mountain-two"></span></div>
+<div class="track-lane lane-left"></div><div class="track-lane lane-mid"></div><div class="track-lane lane-right"></div>
+<div class="track-decor decor-a">🌲</div><div class="track-decor decor-b">🌲</div>
+<div class="runner-player" id="runner-player"><span>🦌</span><small>YOU</small></div>
+<div class="dash-objects" id="dash-objects"></div>
+<div class="dash-overlay" id="dash-overlay">
+<div class="dash-intro-icon">🦌</div><p class="eyebrow">READY, RUNNER?</p><h2>Dash through the snow!</h2>
+<p>Move between three lanes. Dodge obstacles and grab every present you can.</p>
+<div class="dash-how"><span>⬅ ➡</span><small>USE ARROWS OR BUTTONS</small></div>
+<button class="btn btn-gold" id="dash-start">START RUN</button>
+</div>
+</div>
+<div class="dash-controls">
+<button type="button" id="dash-left" aria-label="Move left">←</button>
+<div><strong id="dash-status">YOUR RUN STARTS HERE</strong><small>Tap controls or use keyboard arrows</small></div>
+<button type="button" id="dash-right" aria-label="Move right">→</button>
+</div>
+<div class="dash-bottom-row"><span>✦ CHRISTMAS CHEER ARCADE</span><a href="games.html">Choose another game →</a></div>
+</div>
+</section>
+</main>
+<footer class="footer"><a class="brand" href="index.html">✦ Christmas Cheer</a><p>Made for the joy of the season. <span>© <span class="year"></span></span></p></footer>
+<script src="js/script.js?v=4"></script><script src="js/reindeer-dash.js?v=2"></script>
+</body></html>
