@@ -65,9 +65,20 @@
 </div>
 </section>
 
+
+<section class="arcade-extras">
+  <div class="extras-heading"><div><p class="eyebrow">A LITTLE EXTRA MAGIC</p><h2>Your Arcade <em>Club.</em></h2><p>Set your player name, take on a daily mission and collect achievements.</p></div><div class="streak-chip">🔥 <strong id="arcade-streak">1</strong><span>DAY STREAK</span></div></div>
+  <div class="club-grid">
+    <div class="club-card player-card"><p class="eyebrow">PLAYER CARD</p><label for="arcade-player-name">Your player name</label><div class="player-edit"><input id="arcade-player-name" maxlength="18" placeholder="Christmas Player"><button class="btn btn-green" id="save-player-name" type="button">Save</button></div><p class="player-greeting" id="player-greeting">Welcome to the Christmas Arcade!</p><p class="small muted" id="player-status" aria-live="polite"></p></div>
+    <div class="club-card daily-card"><p class="eyebrow">TODAY'S MISSION</p><h3 id="daily-title">The festive challenge</h3><p id="daily-description">Complete today's challenge to earn a bonus.</p><div class="mission-progress"><span id="daily-progress"></span></div><div class="mission-foot"><span id="daily-progress-label">0 / 1</span><strong id="daily-reward">+50 bonus points</strong></div><p class="small muted" id="daily-status" aria-live="polite"></p></div>
+  </div>
+  <div class="achievement-heading"><div><p class="eyebrow">COLLECT THEM ALL</p><h3>Achievements</h3></div><span id="achievement-count">0 / 6 unlocked</span></div>
+  <div class="achievement-grid" id="achievement-grid"></div>
+</section>
+
 <div class="arcade-footer"><p>🎄 Keep playing, keep smiling.</p><button class="btn btn-green" id="share-score">Share my best score ↗</button><p class="small muted" id="share-status" aria-live="polite"></p></div>
 </section>
 </main>
 <footer class="footer"><a class="brand" href="index.html">✦ Christmas Cheer</a><p>Made for the joy of the season. <span>© <span class="year"></span></span></p></footer>
-<script src="js/script.js"></script>
+<script src="js/script.js"></script><script src="js/arcade-extras.js"></script>
 </body></html>
