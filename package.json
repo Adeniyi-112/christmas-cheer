@@ -1,0 +1,8 @@
+{
+  "name": "christmas-cheer",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/functions": "^3.4.0"
+  }
+}
