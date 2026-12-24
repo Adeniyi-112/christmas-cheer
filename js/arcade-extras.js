@@ -32,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const dayNumber=Math.floor(new Date(today()+'T00:00:00').getTime()/86400000);
   const mission=missions[((dayNumber%missions.length)+missions.length)%missions.length];
   const daily=read(DAILY_KEY,{});
-  const isAlreadyClaimed=daily.date===today()&&daily.claimed===true;
   $('daily-title').textContent=mission.title;
   $('daily-description').textContent=mission.desc;
   const updateMission=()=>{
@@ -41,10 +40,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const progress=mission.id==='memory'?(complete?18:Math.min(raw,18)):Math.min(raw,mission.target);
     $('daily-progress').style.width=(complete?100:Math.min(100,progress/mission.target*100))+'%';
     $('daily-progress-label').textContent=mission.id==='memory'?(complete?'Completed':'Best: '+(b.memory===undefined?'—':b.memory)+' moves'):(Math.min(raw,mission.target)+' / '+mission.target+' '+mission.unit);
-    if(complete){
-      if(!isAlreadyClaimed){let state=read(DAILY_KEY,{});if(state.date!==today()||!state.claimed){state={date:today(),claimed:true};write(DAILY_KEY,state);}}
-      $('daily-status').textContent='Mission complete! Your +50 bonus is recorded. 🎉';
-    }else{$('daily-status').textContent='Keep playing to complete today’s mission.';}
+    let state=read(DAILY_KEY,{});
+    if(complete && state.date!==today()){
+      state={date:today(),claimed:true,bonus:50};
+      write(DAILY_KEY,state);
+    }
+    const bonus=state.date===today()&&state.claimed?Number(state.bonus)||50:0;
+    const total=Object.values(b).reduce((sum,value)=>sum+(Number(value)||0),0)+bonus;
+    if($('arcade-total'))$('arcade-total').textContent=total;
+    $('daily-status').textContent=complete?'Mission complete! +'+bonus+' bonus points earned. 🎉':'Keep playing to complete today’s mission.';
   };
   const streak=read(STREAK_KEY,{});
   let count=Number(streak.count)||0;
