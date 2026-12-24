@@ -15,3 +15,42 @@ if(openBtn)openBtn.addEventListener('click',openChristmasLetter);if(envelope)env
 const form=document.getElementById('contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('contact-name').value,email=document.getElementById('contact-email').value,msg=document.getElementById('contact-message').value;document.getElementById('contact-status').textContent='Opening your email app…';location.href='mailto:?subject='+encodeURIComponent('Message from '+n+' | Christmas Cheer')+'&body='+encodeURIComponent('From: '+n+' ('+email+')\n\n'+msg)});
 const questions=[{q:'Which plant is traditionally associated with a Christmas kiss?',a:['Holly','Mistletoe','Ivy'],c:1,e:'Mistletoe is a traditional Christmas decoration.'},{q:'Which reindeer is famous for a glowing red nose?',a:['Dasher','Comet','Rudolph'],c:2,e:'Rudolph is known for his bright red nose.'},{q:'What date is Christmas Day celebrated?',a:['December 25','December 24','January 1'],c:0,e:'Christmas Day is celebrated on December 25 by many Christians.'},{q:'What is often placed at the very top of a Christmas tree?',a:['A bell','A star','A candle'],c:1,e:'A star is a popular tree-top decoration.'},{q:'What do people traditionally hang by the fireplace?',a:['A hat','A stocking','A ribbon'],c:1,e:'Stockings are hung as part of a Christmas tradition.'}];let qi=0,score=0,answered=false;const qEl=document.getElementById('quiz-question'),opts=document.getElementById('quiz-options'),feedback=document.getElementById('quiz-feedback'),next=document.getElementById('next-question');function render(){if(!qEl)return;answered=false;const q=questions[qi];qEl.textContent=q.q;opts.innerHTML=q.a.map((a,i)=>'<button type="button" data-answer="'+i+'">'+a+'</button>').join('');document.getElementById('quiz-progress').textContent='QUESTION '+(qi+1)+' OF '+questions.length;document.getElementById('quiz-bar-fill').style.width=((qi+1)/questions.length*100)+'%';feedback.textContent='';next.disabled=true;next.textContent=qi===questions.length-1?'See my score →':'Next question →';opts.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(answered)return;answered=true;const choice=Number(b.dataset.answer);if(choice===q.c){score++;b.classList.add('correct');feedback.textContent='Correct! '+q.e}else{b.classList.add('wrong');opts.querySelector('[data-answer="'+q.c+'"]').classList.add('correct');feedback.textContent='Not quite. '+q.e}opts.querySelectorAll('button').forEach(x=>x.disabled=true);next.disabled=false}))}if(next){render();next.addEventListener('click',()=>{if(qi<questions.length-1){qi++;render()}else{qEl.textContent='You scored '+score+' out of '+questions.length+'!';opts.innerHTML='<p class="muted">Thanks for playing. Keep spreading Christmas cheer!</p>';feedback.textContent='Happy holidays!';next.textContent='Play again ↻';next.disabled=false;next.onclick=()=>{qi=0;score=0;next.onclick=null;render()}}})}
 });
+
+// Installable Christmas Cheer app (PWA)
+let christmasInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  christmasInstallPrompt = event;
+  const btn = document.getElementById("install-christmas-app");
+  if (btn) btn.textContent = "Install";
+});
+window.addEventListener("appinstalled", () => {
+  const banner = document.getElementById("christmas-install-banner");
+  if (banner) banner.remove();
+  christmasInstallPrompt = null;
+});
+document.addEventListener("DOMContentLoaded", () => {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(error => console.warn("App support could not start:", error));
+  }
+  if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) return;
+  if (sessionStorage.getItem("christmasInstallDismissed") === "yes") return;
+  const banner = document.createElement("aside");
+  banner.className = "install-app";
+  banner.id = "christmas-install-banner";
+  banner.innerHTML = '<img class="install-app-icon" src="/icons/christmas-icon.svg" alt=""><div class="install-app-copy"><strong>Get Christmas Cheer</strong><span>Install it on your phone for app-style access.</span></div><button type="button" id="install-christmas-app">Install</button><button type="button" class="install-close" id="close-christmas-install" aria-label="Close">×</button>';
+  document.body.appendChild(banner);
+  document.getElementById("install-christmas-app").addEventListener("click", async () => {
+    if (christmasInstallPrompt) {
+      christmasInstallPrompt.prompt();
+      await christmasInstallPrompt.userChoice;
+      christmasInstallPrompt = null;
+    } else {
+      alert("To install Christmas Cheer: open your browser menu (⋮), then choose 'Install app' or 'Add to Home screen'.");
+    }
+  });
+  document.getElementById("close-christmas-install").addEventListener("click", () => {
+    banner.remove();
+    sessionStorage.setItem("christmasInstallDismissed", "yes");
+  });
+});
