@@ -1,1 +1,73 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Games | Christmas Cheer</title><link rel="stylesheet" href="css/style.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#123b2c"></head><body><div class="snow"></div><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✦</span> Christmas Cheer</a><button class="menu-toggle" aria-label="Toggle navigation">☰</button><nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="wishes.html">Wishes</a><a href="gifts.html">Gift Gallery</a><a href="santa.html">Santa</a><a class="active" href="games.html">Games</a><a href="contact.html">Contact</a></nav></header><main><section class="page-hero"><p class="eyebrow">A LITTLE FESTIVE FUN</p><h1>Play a round of <em>Christmas trivia.</em></h1><p>Test your seasonal knowledge. No pressure, just fun.</p></section><section class="quiz panel"><div class="quiz-top"><span class="eyebrow">CHRISTMAS QUIZ</span><span id="quiz-progress">QUESTION 1 OF 5</span></div><div class="quiz-bar"><span id="quiz-bar-fill"></span></div><h2 id="quiz-question">Which plant is traditionally associated with a Christmas kiss?</h2><div class="quiz-options" id="quiz-options"><button data-answer="0">Holly</button><button data-answer="1">Mistletoe</button><button data-answer="2">Ivy</button></div><p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p><button class="btn btn-green" id="next-question" disabled>Next question →</button></section></main><footer class="footer"><a class="brand" href="index.html">✦ Christmas Cheer</a><p>Made for the joy of the season. <span>© <span class="year"></span></span></p></footer><script src="js/script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Games | Christmas Cheer</title>
+<link rel="stylesheet" href="css/style.css"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#123b2c">
+</head>
+<body>
+<div class="snow"></div>
+<header class="site-header">
+<a class="brand" href="index.html"><span class="brand-mark">✦</span> Christmas Cheer</a>
+<button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+<nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="wishes.html">Wishes</a><a href="gifts.html">Gift Gallery</a><a href="santa.html">Santa</a><a class="active" href="games.html">Games</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<section class="page-hero"><p class="eyebrow">THE CHRISTMAS ARCADE</p><h1>Six little ways to <em>play.</em></h1><p>Original festive mini-games, made for quick rounds and happy competition.</p></section>
+<section class="arcade-section">
+<div class="arcade-intro"><div><p class="eyebrow">CHOOSE YOUR CHALLENGE</p><h2>What shall we play?</h2><p class="muted">Your best scores are saved on this device.</p></div><div class="arcade-total"><strong id="arcade-total">0</strong><span>BEST POINTS</span></div></div>
+<div class="game-picker">
+<button class="game-tile selected" data-game="catch"><span>🎁</span><strong>Gift Catcher</strong><small>Catch the falling presents</small></button>
+<button class="game-tile" data-game="memory"><span>🧠</span><strong>Memory Match</strong><small>Find all matching pairs</small></button>
+<button class="game-tile" data-game="trivia"><span>❄️</span><strong>Christmas Trivia</strong><small>Test your festive knowledge</small></button>
+<button class="game-tile" data-game="dash"><span>🦌</span><strong>Reindeer Dash</strong><small>Tap fast to reach the finish</small></button>
+<button class="game-tile" data-game="snow"><span>⭐</span><strong>Snowflake Hunt</strong><small>Find the stars before time runs out</small></button>
+<button class="game-tile" data-game="tree"><span>🎄</span><strong>Tree Designer</strong><small>Decorate your own Christmas tree</small></button>
+</div>
+
+<section class="arcade-game active" id="game-catch">
+<div class="game-heading"><div><p class="eyebrow">GAME 01</p><h2>Gift Catcher</h2><p>Tap the presents as they appear. Catch as many as you can in 25 seconds.</p></div><div class="game-score">Score <strong id="catch-score">0</strong></div></div>
+<div class="game-stats"><span>TIME <strong id="catch-time">25</strong>s</span><span>BEST <strong id="catch-best">0</strong></span></div>
+<div class="catch-field" id="catch-field"><div class="game-start-note" id="catch-note">Ready to catch some gifts?<br><button class="btn btn-gold" id="catch-start">Start game</button></div></div>
+</section>
+
+<section class="arcade-game" id="game-memory">
+<div class="game-heading"><div><p class="eyebrow">GAME 02</p><h2>Memory Match</h2><p>Turn over two cards at a time and find all six matching pairs.</p></div><div class="game-score">Moves <strong id="memory-moves">0</strong></div></div>
+<div class="game-stats"><span>PAIRS <strong id="memory-pairs">0</strong>/6</span><span>BEST MOVES <strong id="memory-best">—</strong></span></div>
+<div class="memory-board" id="memory-board"></div><button class="btn btn-green" id="memory-reset">Shuffle cards ↻</button><p class="game-message" id="memory-message" aria-live="polite"></p>
+</section>
+
+<section class="arcade-game" id="game-trivia">
+<div class="game-heading"><div><p class="eyebrow">GAME 03</p><h2>Christmas Trivia</h2><p>Five questions. One festive brain. How many can you get right?</p></div><div class="game-score">Score <strong id="quiz-score">0</strong>/5</div></div>
+<div class="game-stats"><span id="quiz-progress">QUESTION 1 OF 5</span><span>BEST <strong id="trivia-best">0</strong>/5</span></div>
+<div class="quiz-card"><div class="quiz-bar"><span id="quiz-bar-fill"></span></div><h3 id="quiz-question">Which plant is traditionally associated with a Christmas kiss?</h3><div class="quiz-options" id="quiz-options"></div><p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p><button class="btn btn-green" id="next-question" disabled>Next question →</button></div>
+</section>
+
+<section class="arcade-game" id="game-dash">
+<div class="game-heading"><div><p class="eyebrow">GAME 04</p><h2>Reindeer Dash</h2><p>Tap the dash button as quickly as you can for 10 seconds.</p></div><div class="game-score">Taps <strong id="dash-score">0</strong></div></div>
+<div class="game-stats"><span>TIME <strong id="dash-time">10</strong>s</span><span>BEST <strong id="dash-best">0</strong> taps</span></div>
+<div class="dash-track"><div class="dash-runner" id="dash-runner">🦌</div><span class="dash-finish">🏁</span></div>
+<div class="dash-controls"><p id="dash-message" class="game-message">Ready, steady, dash!</p><button class="btn btn-gold dash-button" id="dash-tap">START DASH</button></div>
+</section>
+
+<section class="arcade-game" id="game-snow">
+<div class="game-heading"><div><p class="eyebrow">GAME 05</p><h2>Snowflake Hunt</h2><p>Tap the golden stars hiding among the snowflakes. Find 10 before time runs out.</p></div><div class="game-score">Found <strong id="snow-score">0</strong>/10</div></div>
+<div class="game-stats"><span>TIME <strong id="snow-time">20</strong>s</span><span>BEST <strong id="snow-best">0</strong>/10</span></div>
+<div class="snow-field" id="snow-field"><div class="game-start-note" id="snow-note">Ready for a little star hunt?<br><button class="btn btn-gold" id="snow-start">Start hunt</button></div></div>
+</section>
+
+<section class="arcade-game" id="game-tree">
+<div class="game-heading"><div><p class="eyebrow">GAME 06</p><h2>Tree Designer</h2><p>Make your own festive tree. Choose decorations and tap the tree to place them.</p></div><div class="game-score">Decorations <strong id="tree-count">0</strong></div></div>
+<div class="tree-designer">
+<div class="decor-tree" id="decor-tree"><div class="decor-star">★</div><div class="decor-layer layer-one"></div><div class="decor-layer layer-two"></div><div class="decor-layer layer-three"></div><div class="decor-trunk"></div><div id="tree-ornaments"></div></div>
+<div class="decor-tools"><p class="eyebrow">PICK A DECORATION</p><div class="decor-options"><button data-ornament="🔴">🔴</button><button data-ornament="🟡">🟡</button><button data-ornament="🔵">🔵</button><button data-ornament="🎀">🎀</button><button data-ornament="❄️">❄️</button></div><p class="muted">Choose an ornament, then tap anywhere on the tree.</p><button class="btn btn-green" id="tree-clear">Start a new tree ↻</button><p class="game-message" id="tree-message" aria-live="polite">Your tree is waiting for decorations.</p></div>
+</div>
+</section>
+
+<div class="arcade-footer"><p>🎄 Keep playing, keep smiling.</p><button class="btn btn-green" id="share-score">Share my best score ↗</button><p class="small muted" id="share-status" aria-live="polite"></p></div>
+</section>
+</main>
+<footer class="footer"><a class="brand" href="index.html">✦ Christmas Cheer</a><p>Made for the joy of the season. <span>© <span class="year"></span></span></p></footer>
+<script src="js/script.js"></script>
+</body></html>
